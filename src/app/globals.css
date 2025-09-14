@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #0D1117;
+  --foreground: #FFFFFF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.06em;
+}
+
+h1 {
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.bold-heading {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 120%;
+}
+
+h2 {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+h4 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+h5 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+h6 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.menu-item {
+  position: relative;
+  padding-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.sliding-bar {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  background-color: #40DDFF;
+  box-shadow: 0 0 10px #40DDFF, 0 0 20px #40DDFF;
+  border-radius: 9999px; /* capsule shape */
+  transition: left 0.2s ease-out, width 0.2s ease-out;
+}
+
+.glowing-button {
+  background-color: #00DDFF;
+  transition: box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+}
+
+.glowing-button:hover {
+  box-shadow: 0 0 15px #00DDFF, 0 0 25px #00DDFF;
+}
+
+.pill-element {
+  background-color: rgba(153, 227, 158, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #40DDFF;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.contest-card {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.contest-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 221, 255, 0.5);
+}
+
+.progress-bar-red {
+  background-color: #FF4242;
+}
+
+.progress-bar-green {
+  background-color: #58BD7D;
+}
+
+.live-indicator {
+  color: #FF4242;
+  display: flex;
+  align-items: center;
+}
+
+.live-indicator::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #FF4242;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.pill-button {
+  padding: 8px 32px;
+  border-radius: 9999px;
+  border: 2px solid;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  text-align: center;
+}
+
+.pill-button-red {
+  border-color: #FF4242;
+  color: #FF4242;
+}
+
+.pill-button-red:hover {
+  background-color: #FF4242;
+  color: white;
+}
+
+.pill-button-green {
+  border-color: #58BD7D;
+  color: #58BD7D;
+}
+
+.pill-button-green:hover {
+  background-color: #58BD7D;
+  color: white;
+}
+
+.team-selection-panel {
+  transition: transform 0.3s ease-in-out;
+}
+
+.team-selection-item {
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes item-add {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes item-remove {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.remove-animation {
+  animation: item-remove 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.glowing-button-green {
+  transition: all 0.3s ease-out;
+}
+
+.glowing-button-green:hover {
+  box-shadow: 0 0 12px #58BD7D, 0 0 20px #58BD7D;
+  transform: translateY(-1px);
+}
+
+.glowing-button-blue {
+  background-color: #00DDFF;
+  transition: all 0.3s ease-out;
+}
+
+.glowing-button-blue:hover {
+  box-shadow: 0 0 12px #00DDFF, 0 0 20px #00DDFF;
+  transform: translateY(-1px);
+}
+
+.glowing-button-red {
+  transition: all 0.3s ease-out;
+}
+
+.glowing-button-red:hover {
+  box-shadow: 0 0 12px #FF4242, 0 0 20px #FF4242;
+  transform: translateY(-1px);
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-out-scale {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.modal-content-enter {
+  animation: fade-in-scale 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.modal-content-exit {
+  animation: fade-out-scale 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
